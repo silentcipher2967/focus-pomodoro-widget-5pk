@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>focus-pomodoro-widget-5pk</title>
+  <style>
+    body { font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #0f172a; color: #f8fafc; }
+    .card { text-align: center; padding: 2rem 3rem; border-radius: 1rem; background: #1e293b; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+    #timer { font-size: 4rem; font-variant-numeric: tabular-nums; margin: 1rem 0; font-weight: 700; }
+    button { padding: .6rem 1.2rem; margin: 0 .35rem; border: 0; border-radius: .5rem; cursor: pointer; font-weight: 600; }
+    .primary { background: #38bdf8; color: #0f172a; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>focus-pomodoro-widget-5pk</h1>
+    <div id="timer">25:00</div>
+    <div>
+      <button class="primary" id="toggle">Start</button>
+      <button id="reset">Reset</button>
+    </div>
+  </main>
+  <script>
+    let remaining = 25 * 60, handle = null;
+    const el = document.getElementById('timer'), btn = document.getElementById('toggle');
+    const render = () => {
+      const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+      const s = String(remaining % 60).padStart(2, '0');
+      el.textContent = m + ':' + s;
+    };
+    btn.onclick = () => {
+      if (handle) { clearInterval(handle); handle = null; btn.textContent = 'Start'; return; }
+      btn.textContent = 'Pause';
+      handle = setInterval(() => { if (remaining > 0) { remaining--; render(); } else { clearInterval(handle); handle = null; } }, 1000);
+    };
+    document.getElementById('reset').onclick = () => { clearInterval(handle); handle = null; remaining = 25 * 60; btn.textContent = 'Start'; render(); };
+  </script>
+</body>
+</html>
